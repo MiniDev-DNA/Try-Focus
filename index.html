@@ -8719,7 +8719,10 @@
         els.rotateLeftCropBtn.setAttribute('aria-label', t('rotateLeftCropAria'));
         els.saveCropBtn.textContent = t('saveCropBtn');
 
-        els.drawerDevLabel.innerHTML = `${t('devByPrefix')} <span class="drawer-emoji-iso">🧑🏻‍💻</span>`;
+        if (els.drawerDevLabel.dataset.lang !== state.lang) {
+          els.drawerDevLabel.innerHTML = `${t('devByPrefix')} <span class="drawer-emoji-iso">🧑🏻‍💻</span>`;
+          els.drawerDevLabel.dataset.lang = state.lang;
+        }
         els.drawerVersionBadge.textContent = t('versionBadgeText');
 
         els.langArBtn.classList.toggle('active', state.lang === 'ar');
@@ -8796,11 +8799,14 @@
             state.theme = nextTheme;
             saveState();
             applyThemeAndLang(true);
-            renderFocusStage(false);
-            renderVaultLists();
-            renderVaultTexts();
-            if (els.taskPickerBackdrop && els.taskPickerBackdrop.classList.contains('open')) {
-              renderTaskPickerList();
+            const involvesSoft = prevTheme === 'soft' || nextTheme === 'soft';
+            if (involvesSoft) {
+              renderFocusStage(false);
+              renderVaultLists();
+              renderVaultTexts();
+              if (els.taskPickerBackdrop && els.taskPickerBackdrop.classList.contains('open')) {
+                renderTaskPickerList();
+              }
             }
             if (nextTheme === 'soft' && prevTheme !== 'soft') {
               triggerSoftWelcomeOverlay();
@@ -8811,6 +8817,21 @@
       }
 
       function renderGlitchPresets() {
+        const existingPills = els.glitchPresetsRow.querySelectorAll('.pill-choice-btn');
+        if (existingPills.length === GLITCH_PRESETS.length + 1) {
+          GLITCH_PRESETS.forEach((preset, index) => {
+            const btn = existingPills[index];
+            const isActive = state.glitchMode === preset.id && !customBoxOpen;
+            btn.classList.toggle('active', isActive);
+            btn.textContent = t(preset.labelKey);
+          });
+          const customBtn = existingPills[GLITCH_PRESETS.length];
+          const isCustomActive = state.glitchMode === 'custom' || customBoxOpen;
+          customBtn.classList.toggle('active', isCustomActive);
+          customBtn.textContent = t('glitchCustom');
+          return;
+        }
+
         els.glitchPresetsRow.innerHTML = '';
         GLITCH_PRESETS.forEach(preset => {
           const btn = document.createElement('button');
