@@ -1,4 +1,4 @@
-<!-- V2.4.3 -->
+<!-- V2.4.4 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="navy">
 <head>
@@ -3487,7 +3487,7 @@
         <!-- 6. Sidebar Footer: Developer Identity & Version Badge (Shortcuts to Dev Notes) -->
         <div class="drawer-footer" id="drawerFooter">
           <span class="drawer-dev-label" id="drawerDevLabel" role="button" tabindex="0" dir="auto">تطوير MiniDev <span class="drawer-emoji-iso">🧑🏻‍💻</span></span>
-          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="ltr">v2.4.3</button>
+          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="ltr">v2.4.4</button>
         </div>
       </div>
     </div>
@@ -3938,7 +3938,7 @@
           rotateLeftCropAria: 'تدوير يسار 90 درجة',
           saveCropBtn: '✓ تم',
           devByPrefix: 'تطوير MiniDev',
-          versionBadgeText: 'v2.4.3',
+          versionBadgeText: 'v2.4.4',
           menuAria: 'القائمة الرئيسية',
           menuThemesTitle: 'الثيمات',
           menuLangTitle: 'اللغة',
@@ -4180,7 +4180,7 @@
           rotateLeftCropAria: 'Rotate left 90 degrees',
           saveCropBtn: '✓ Done',
           devByPrefix: 'Developed by MiniDev',
-          versionBadgeText: 'v2.4.3',
+          versionBadgeText: 'v2.4.4',
           menuAria: 'Main Menu',
           menuThemesTitle: 'Themes',
           menuLangTitle: 'Language',
@@ -7750,7 +7750,16 @@
         els.removeAvatarBtn.setAttribute('aria-label', t('removeAvatarAria'));
 
         if (state.profileAvatar) {
-          els.avatarCircle.innerHTML = `<img src="${state.profileAvatar}" alt="">`;
+          let avatarImg = els.avatarCircle.querySelector('img');
+          if (!avatarImg) {
+            els.avatarCircle.textContent = '';
+            avatarImg = document.createElement('img');
+            avatarImg.alt = '';
+            els.avatarCircle.appendChild(avatarImg);
+          }
+          if (avatarImg.getAttribute('src') !== state.profileAvatar) {
+            avatarImg.setAttribute('src', state.profileAvatar);
+          }
           els.removeAvatarBtn.style.display = 'inline-flex';
           els.removeAvatarBtn.classList.toggle('is-confirming', confirmRemoveAvatar);
         } else {
@@ -8569,7 +8578,7 @@
           state.slots[2] || null
         ];
         const payload = {
-          version: '2.4.3',
+          version: '2.4.4',
           scope: 'tasks-only',
           exportedAt: new Date().toISOString(),
           slotCount: state.slotCount,
