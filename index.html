@@ -5,7 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b1320">
-  <meta name="description" content="تطبيق خفيف ومنظم لإدارة المهام والتركيز يعمل أوفلاين بالكامل مع ربط تلقائي بتقويم الهاتف.">
+  <meta name="description" content="FocusSpot — Start Focusing Now. تطبيق خفيف ومنظم لإدارة المهام والتركيز يعمل أوفلاين بالكامل مع ربط تلقائي بتقويم الهاتف.">
+  <meta property="og:title" content="نقطة تركيز | FocusSpot">
+  <meta property="og:description" content="FocusSpot — Start Focusing Now. A calm, offline-first focus & task manager with phone calendar sync.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>نقطة تركيز | FocusSpot</title>
@@ -3299,8 +3301,11 @@
 
     .empty-list-msg {
       text-align: center;
-      padding: 2rem 1rem;
-      color: var(--text-muted);
+      padding: 1.25rem 1rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-elevated);
+      border: 1px dashed var(--border-color);
+      border-radius: 14px;
       font-size: 0.92rem;
       line-height: 1.6;
     }
@@ -3896,9 +3901,14 @@
       const DEVELOPER_NOTES_TEXT = `• مفتاح «📅 مزامنة مع تقويم الهاتف» متكيّف مع كل الأجهزة: يفتح نافذة المشاركة على الآيفون، ويستأذنك قبل تنزيل ملف (\u2066.ics\u2069) باسم موحّد (نقطة_تركيز -) على أندرويد والكمبيوتر؛ ويمكنك إطفاؤه مؤقتاً عند إدخال مهام متتالية.
 • جميع مهامك وقوالبك محفوظة محلياً على جهازك بدون سيرفرات أو حسابات، ويُفضّل تصدير نسخة احتياطية بصيغة JSON بشكل دوري للأمان.`;
 
-      const DEVELOPER_UPDATES_TEXT = `• ترقية مزامنة تقويم الهاتف لنظام متكيّف ثلاثي المراحل (دعم مستقبلي لمنبه الـ APK التلقائي، ومشاركة مباشرة على الآيفون، واستئذان هادئ قبل تنزيل ملف \u2066.ics\u2069 على أندرويد والكمبيوتر).
-• حفظ ملف التذكير ببادئة (نقطة_تركيز - اسم المهمة) بصيغة \u2066.ics\u2069 لسهولة العثور عليه في التنزيلات وعدم ضياعه وسط الملفات.
-• تحسين نصوص دليل ضمان التنبيهات وإرشادات المطور لتوضيح خطوات التشغيل على كل جهاز بدون تكرار.`;
+      const DEVELOPER_NOTES_TEXT_EN = `• The "📅 Sync with Phone Calendar" toggle adapts to your device: it opens the Share Sheet on iPhone and downloads a clean (\u2066.ics\u2069) reminder prefixed with (FocusSpot -) on Android & PC—with dual alerts (30 min before and at event time). You can toggle it off temporarily when batch-adding tasks.
+• All tasks and templates stay 100% local on your device without accounts or servers. Export a JSON backup periodically for peace of mind.`;
+
+      const DEVELOPER_UPDATES_TEXT = `• تحديث الهوية الإنجليزية للتطبيق إلى FocusSpot وشعار Start Focusing Now مع تحسين صياغات الإنجليزية ووضوح زر البداية على الشاشة الرئيسية في الثيمات الأربعة.
+• تحسين سلاسة التبديل بين الثيمات ووضوح رسائل القوائم الفاضية مع استمرار التنبيه المزدوج لتقويم الهاتف (عند الموعد + قبلها بـ 30 دقيقة).`;
+
+      const DEVELOPER_UPDATES_TEXT_EN = `• Refreshed the English brand identity to FocusSpot with the tagline "Start Focusing Now" and more natural English labels (like "Add a task").
+• Highlighted the home screen starting button across all four themes, smoothed theme transitions, and preserved dual calendar alerts (at start time + 30 min before).`;
       /* ===================================================================== */
 
       /* =========================================
@@ -4242,10 +4252,10 @@
           notifSnoozedToast: 'Reminder snoozed for 10 minutes ⏰',
           devNotesPermGuideTitle: '💡 Alert Reliability Guide',
           devNotesPermGuideBody: '1) Enable app notifications from the top bar for alerts while using your phone (on iPhone, add the app to your Home Screen first).\n2) On Android/PC: after approving the reminder file download, tap "Open" (or search "FocusSpot" in Downloads) and select your Calendar app, then enable "Sound alert" and check "Reminder" (default 30 min before) so alerts still ring even when the app is completely closed. (On iPhone, add directly via the Share Sheet).',
-          taskFormToggleOpen: '+ Add New Task',
+          taskFormToggleOpen: '+ Add a New Task',
           taskFormToggleClose: 'Hide Task Form',
           taskFormToggleEdit: 'Editing Current Task',
-          tplFormToggleOpen: '+ Add New Template',
+          tplFormToggleOpen: '+ Add a New Template',
           tplFormToggleClose: 'Hide Template Form',
           tplFormToggleEdit: 'Editing Current Template',
           tierHeaderActive: '🎯 In Focus Now',
@@ -4284,13 +4294,13 @@
           saveTemplateBtn: 'Save Template',
           updateTemplateBtn: 'Update Template',
           templatesEmptyMsg: 'Nothing here yet — save a task as a template or create one above.',
-          templateUseNowBtn: 'Add task now',
+          templateUseNowBtn: 'Add a task now',
           templateSetDateBtn: 'Set Date & Add',
           templateSavedToast: 'Template saved 📋',
           templateUpdatedToast: 'Template updated',
           templateDeletedToast: 'Template deleted',
           templateUsedToast: 'Task created from template ✨',
-          templateReadyForDateToast: 'Template loaded — pick a schedule then add task',
+          templateReadyForDateToast: 'Template loaded — pick a schedule then add a task',
           templateNeedTitleToast: 'Enter a task title first to save as a template',
           draftClearedToast: 'Fields and draft cleared',
           draftRestoredToast: 'Unsaved draft restored automatically',
@@ -4317,7 +4327,7 @@
           pickerTitleSelect: 'Select a Task from List',
           pickerTitleReplace: 'Select a Replacement Task',
           pickerSelectThisTaskBtn: 'Select This Task ⇄',
-          pickerEmptyMsg: 'No available queued tasks in the list right now.',
+          pickerEmptyMsg: 'Nothing here yet — add a task in Task List first.',
           completedMsg: 'Current tasks completed 🏆 Open Task List whenever you are ready for a new round',
           completedSubWithQueue: 'Take a deep breath, and choose the next task when you are ready.',
           completedSubEmpty: 'You cleared everything in Task List. Enjoy the calm.',
@@ -4354,7 +4364,7 @@
           editAria: 'Edit task',
           deleteAria: 'Delete task',
           queueEmptyMsg: 'Nothing here yet — add your first task above.',
-          completedEmptyMsg: 'No achievements recorded yet.',
+          completedEmptyMsg: 'Nothing here yet — completed tasks will appear here.',
           completedAtPrefix: 'Last completed:',
           completedTimes: (n) => `Completed ${n} times`,
           historyLogHeader: 'Completion history:',
@@ -4964,13 +4974,21 @@
       /* =========================================
          2E. DEVELOPER NOTES MODAL & UNREAD PULSE
          ========================================= */
+      function getDevNotesTextForLang() {
+        return state.lang === 'en' ? DEVELOPER_NOTES_TEXT_EN : DEVELOPER_NOTES_TEXT;
+      }
+
+      function getDevUpdatesTextForLang() {
+        return state.lang === 'en' ? DEVELOPER_UPDATES_TEXT_EN : DEVELOPER_UPDATES_TEXT;
+      }
+
       function getDevNotesSignature() {
         return DEVELOPER_NOTES_TEXT.trim() + '||' + DEVELOPER_UPDATES_TEXT.trim();
       }
 
       function hasUnreadDevNotes() {
-        const notesTrim = DEVELOPER_NOTES_TEXT.trim();
-        const updatesTrim = DEVELOPER_UPDATES_TEXT.trim();
+        const notesTrim = getDevNotesTextForLang().trim();
+        const updatesTrim = getDevUpdatesTextForLang().trim();
         if (!notesTrim && !updatesTrim) return false;
         try {
           return localStorage.getItem(DEV_NOTES_READ_KEY) !== getDevNotesSignature();
@@ -4998,8 +5016,8 @@
 
       function openDevNotesModal() {
         markDevNotesAsRead();
-        const notesTrim = DEVELOPER_NOTES_TEXT.trim();
-        const updatesTrim = DEVELOPER_UPDATES_TEXT.trim();
+        const notesTrim = getDevNotesTextForLang().trim();
+        const updatesTrim = getDevUpdatesTextForLang().trim();
 
         els.devNotesTitle.textContent = t('devNotesModalTitle');
         if (els.devNotesPermGuideTitle) els.devNotesPermGuideTitle.textContent = t('devNotesPermGuideTitle');
@@ -5178,7 +5196,7 @@
         const nowDate = new Date();
         const summaryText = String(taskData.title || '').trim() || t('calendarDefaultTitle');
         const descriptionText = buildTaskCalendarDescription(taskData);
-        const uid = `nuqtat-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@nuqtat-tarkiz.local`;
+        const uid = `focusspot-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@focusspot.local`;
 
         const lines = [
           'BEGIN:VCALENDAR',
@@ -8728,6 +8746,19 @@
       }
 
       function renderThemeOptions() {
+        const existingButtons = els.themeOptionsGrid.querySelectorAll('.theme-grid-btn');
+        if (existingButtons.length === THEME_GRID_OPTIONS.length) {
+          THEME_GRID_OPTIONS.forEach((item, index) => {
+            const btn = existingButtons[index];
+            const isActive = state.theme === item.id;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-checked', String(isActive));
+            const labelSpan = btn.querySelector('.theme-grid-label');
+            if (labelSpan) labelSpan.textContent = t(item.labelKey);
+          });
+          return;
+        }
+
         els.themeOptionsGrid.innerHTML = '';
         THEME_GRID_OPTIONS.forEach(item => {
           const btn = document.createElement('button');
@@ -8750,12 +8781,19 @@
 
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
+            const nextTheme = THEMES[item.id] ? item.id : 'navy';
+            if (nextTheme === state.theme) return;
             const prevTheme = state.theme;
-            state.theme = THEMES[item.id] ? item.id : 'navy';
+            state.theme = nextTheme;
             saveState();
             applyThemeAndLang(true);
-            renderAll(false);
-            if (item.id === 'soft' && prevTheme !== 'soft') {
+            renderFocusStage(false);
+            renderVaultLists();
+            renderVaultTexts();
+            if (els.taskPickerBackdrop && els.taskPickerBackdrop.classList.contains('open')) {
+              renderTaskPickerList();
+            }
+            if (nextTheme === 'soft' && prevTheme !== 'soft') {
               triggerSoftWelcomeOverlay();
             }
           });
@@ -9040,10 +9078,11 @@
             restCard.appendChild(sub);
 
             const hasSelectableTasks = state.queue.some(item => !state.slots.includes(item.id));
+            const hasAnyActiveCardOnStage = state.slots.slice(0, state.slotCount).some(id => Boolean(id && queueMap.has(id)));
             if (hasSelectableTasks) {
               const selectFromVaultBtn = document.createElement('button');
               selectFromVaultBtn.type = 'button';
-              selectFromVaultBtn.className = 'btn-pull';
+              selectFromVaultBtn.className = !hasAnyActiveCardOnStage && slotIndex === 0 ? 'btn-pull btn-pull-primary' : 'btn-pull';
               selectFromVaultBtn.textContent = t('tapToSelectTaskBtn');
               selectFromVaultBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -9188,6 +9227,9 @@
       }
 
       function renderVaultLists() {
+        if (els.queueFilterBar) {
+          els.queueFilterBar.style.display = state.queue.length === 0 ? 'none' : '';
+        }
         renderQuickFilterBar(els.queueFilterBar, activeQueueFilter, (nextFilter) => {
           activeQueueFilter = nextFilter;
           clearAllPendingDeleteConfirms(true);
