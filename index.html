@@ -1,4 +1,4 @@
-<!-- V2.4.5 -->
+<!-- V2.4.6 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="navy">
 <head>
@@ -3537,7 +3537,7 @@
         <!-- 6. Sidebar Footer: Developer Identity & Version Badge (Shortcuts to Dev Notes) -->
         <div class="drawer-footer" id="drawerFooter">
           <span class="drawer-dev-label" id="drawerDevLabel" role="button" tabindex="0" dir="auto">تطوير MiniDev <span class="drawer-emoji-iso">🧑🏻‍💻</span></span>
-          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="ltr">v2.4.5</button>
+          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="ltr">v2.4.6</button>
         </div>
       </div>
     </div>
@@ -3634,14 +3634,18 @@
         </button>
       </div>
       <div class="pwa-guide-body">
-        <p class="pwa-guide-intro" id="pwaGuideIntro">للوصول السريع للتطبيق كبرنامج مستقل بدون شريط المتصفح، اتبع الخطوتين التاليتين:</p>
+        <p class="pwa-guide-intro" id="pwaGuideIntro" dir="auto">لتثبيت التطبيق كبرنامج مستقل بدون شريط المتصفح أو علامة كروم، اتبع الخطوات التالية:</p>
         <div class="pwa-step-card">
           <span class="pwa-step-num" dir="ltr">1</span>
-          <span class="pwa-step-text" id="pwaGuideStep1">اضغط على زر المشاركة ⬆️ (أو قائمة المتصفح ⋮) في شريط المتصفح.</span>
+          <span class="pwa-step-text" id="pwaGuideStep1" dir="auto">افتح الرابط في متصفح Chrome (على أندرويد) أو Safari (على آيفون) — وليس داخل متصفح واتساب — ثم اضغط قائمة المتصفح ⋮ أو المشاركة ⬆️.</span>
         </div>
         <div class="pwa-step-card">
           <span class="pwa-step-num" dir="ltr">2</span>
-          <span class="pwa-step-text" id="pwaGuideStep2">اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم اضغط «إضافة».</span>
+          <span class="pwa-step-text" id="pwaGuideStep2" dir="auto">اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، وإذا ظهر لك خياران اختر «تثبيت» (Install) وليس «إنشاء اختصار».</span>
+        </div>
+        <div class="pwa-step-card">
+          <span class="pwa-step-num" dir="ltr">💡</span>
+          <span class="pwa-step-text" id="pwaGuideTip" dir="auto">لو علّق التثبيت طويلاً على أندرويد أو نزل بعلامة كروم: تأكد من عدم وجود تحديثات معلّقة في Google Play Store والسماح له ولـ Chrome بالعمل في الخلفية ثم أعد التثبيت.</span>
         </div>
         <div class="form-actions">
           <button type="button" class="btn-primary" style="width: 100%;" id="pwaGuideOkBtn">حسناً، فهمت</button>
@@ -3979,11 +3983,11 @@
       const DEVELOPER_NOTES_TEXT_EN = `• The "📅 Sync with Phone Calendar" toggle adapts to your device: it opens the Share Sheet on iPhone and downloads a clean (\u2066.ics\u2069) reminder prefixed with (FocusSpot -) on Android & PC—with dual alerts (30 min before and at event time). You can toggle it off temporarily when batch-adding tasks.
 • All tasks and templates stay 100% local on your device without accounts or servers. Export a JSON backup periodically for peace of mind.`;
 
-      const DEVELOPER_UPDATES_TEXT = `• تطوير نظام القوالب ليدعم حفظ بيانات الموعد والساعة المقترحة، مع زر موحد «استخدم القالب» يفتح بيانات القالب داخل نموذج الإضافة للمراجعة وتحديد الموعد الجديد قبل الحفظ.
-• إضافة زر «📅 للتقويم» مباشرة على كروت المهام المجدولة لحفظ أو إعادة تنزيل ملف التقويم (.ics) في أي وقت، وتوضيح زر «+ قالب»، وإصلاح إخفاء النماذج الفاضية وتنظيف المواعيد المنتهية عند الاستعادة.`;
+      const DEVELOPER_UPDATES_TEXT = `• تحسين توافق تثبيت التطبيق المستقل (PWA / WebAPK) بضغط أيقونة التطبيق وفصل خصائصها في manifest.json، وتوضيح خطوات التثبيت اليدوية لتجنب اختصار المتصفح بعلامة كروم.
+• تطوير القوالب بحفظ بيانات الموعد والساعة المقترحة وزر «استخدم القالب» الموحّد، مع زر «📅 للتقويم» مباشرة على المهام المجدولة وتوضيح «+ قالب».`;
 
-      const DEVELOPER_UPDATES_TEXT_EN = `• Upgraded templates to preserve schedule settings and suggested times, unified behind a single "Use Template" button that pre-fills the task form for review before adding.
-• Added a direct "📅 Calendar" button on scheduled task cards to export (.ics) anytime, clarified the "+ Template" action label, and refined form collapse, edit buttons, and expired-date restore behavior.`;
+      const DEVELOPER_UPDATES_TEXT_EN = `• Improved standalone PWA / WebAPK install reliability by optimizing the app icon, separating manifest icon purposes, and clarifying install vs. shortcut steps.
+• Upgraded scheduled templates behind a unified "Use Template" button, added direct "📅 Calendar" export on scheduled task cards, and clarified "+ Template".`;
       /* ===================================================================== */
 
       /* =========================================
@@ -4013,7 +4017,7 @@
           rotateLeftCropAria: 'تدوير يسار 90 درجة',
           saveCropBtn: '✓ تم',
           devByPrefix: 'تطوير MiniDev',
-          versionBadgeText: 'v2.4.5',
+          versionBadgeText: 'v2.4.6',
           menuAria: 'القائمة الرئيسية',
           menuThemesTitle: 'الثيمات',
           menuLangTitle: 'اللغة',
@@ -4041,9 +4045,10 @@
           shareAppBtn: 'مشاركة التطبيق',
           installAppBtn: '📲 تثبيت التطبيق على الشاشة الرئيسية',
           pwaGuideTitle: 'تثبيت التطبيق على الشاشة الرئيسية',
-          pwaGuideIntro: 'للوصول السريع للتطبيق كبرنامج مستقل بدون شريط المتصفح، اتبع الخطوتين التاليتين:',
-          pwaGuideStep1: 'اضغط على زر المشاركة ⬆️ (أو قائمة المتصفح ⋮) في شريط المتصفح.',
-          pwaGuideStep2: 'اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم اضغط «إضافة».',
+          pwaGuideIntro: 'لتثبيت التطبيق كبرنامج مستقل بدون شريط المتصفح أو علامة كروم، اتبع الخطوات التالية:',
+          pwaGuideStep1: 'افتح الرابط في متصفح Chrome (على أندرويد) أو Safari (على آيفون) — وليس داخل متصفح واتساب — ثم اضغط قائمة المتصفح ⋮ أو المشاركة ⬆️.',
+          pwaGuideStep2: 'اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، وإذا ظهر لك خياران اختر «تثبيت» (Install) وليس «إنشاء اختصار».',
+          pwaGuideTip: 'لو علّق التثبيت طويلاً على أندرويد أو نزل بعلامة كروم: تأكد من عدم وجود تحديثات معلّقة في Google Play Store والسماح له ولـ Chrome بالعمل في الخلفية ثم أعد التثبيت.',
           pwaGuideOkBtn: 'حسناً، فهمت',
           pwaInstalledToast: 'تم تثبيت التطبيق على الشاشة الرئيسية بنجاح 🎉',
           shareLinkSuccessMsg: 'تمت مشاركة رابط التطبيق بنجاح.',
@@ -4228,9 +4233,10 @@
           pickerTitleReplace: 'اختاري المهمة البديلة من القائمة',
           tapToSelectTaskBtn: '+ اضغطي لاختيار المهمة',
           openVaultAction: 'افتحي قائمة المهمات',
-          pwaGuideIntro: 'للوصول السريع للتطبيق كبرنامج مستقل بدون شريط المتصفح، اتبعي الخطوتين التاليتين:',
-          pwaGuideStep1: 'اضغطي على زر المشاركة ⬆️ (أو قائمة المتصفح ⋮) في شريط المتصفح.',
-          pwaGuideStep2: 'اختاري «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم اضغطي «إضافة».',
+          pwaGuideIntro: 'لتثبيت التطبيق كبرنامج مستقل بدون شريط المتصفح أو علامة كروم، اتبعي الخطوات التالية:',
+          pwaGuideStep1: 'افتحي الرابط في متصفح Chrome (على أندرويد) أو Safari (على آيفون) — وليس داخل متصفح واتساب — ثم اضغطي قائمة المتصفح ⋮ أو المشاركة ⬆️.',
+          pwaGuideStep2: 'اختاري «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، وإذا ظهر لكِ خياران اختاري «تثبيت» (Install) وليس «إنشاء اختصار».',
+          pwaGuideTip: 'لو علّق التثبيت طويلاً على أندرويد أو نزل بعلامة كروم: تأكدي من عدم وجود تحديثات معلّقة في Google Play Store والسماح له ولـ Chrome بالعمل في الخلفية ثم أعيدي التثبيت 🌸',
           confirmClearText: 'هل تريدين مسح سجل الإنجازات بالكامل؟',
           confirmDeleteQueueText: 'هل تريدين حذف هذه المهمة من قائمة الانتظار؟',
           confirmDeleteSingleText: 'هل تريدين حذف هذا الإنجاز من السجل؟',
@@ -4266,7 +4272,7 @@
           rotateLeftCropAria: 'Rotate left 90 degrees',
           saveCropBtn: '✓ Done',
           devByPrefix: 'Developed by MiniDev',
-          versionBadgeText: 'v2.4.5',
+          versionBadgeText: 'v2.4.6',
           menuAria: 'Main Menu',
           menuThemesTitle: 'Themes',
           menuLangTitle: 'Language',
@@ -4294,9 +4300,10 @@
           shareAppBtn: 'Share App',
           installAppBtn: '📲 Install App to Home Screen',
           pwaGuideTitle: 'Install App to Home Screen',
-          pwaGuideIntro: 'To open FocusSpot as a standalone app without browser bars, follow these two steps:',
-          pwaGuideStep1: 'Tap the Share button ⬆️ (or browser menu ⋮) in your browser bar.',
-          pwaGuideStep2: 'Select "Add to Home Screen" and tap "Add".',
+          pwaGuideIntro: 'To install FocusSpot as a standalone app (without browser bars or the Chrome badge), follow these steps:',
+          pwaGuideStep1: 'Open the link in Chrome (Android) or Safari (iOS)—not inside WhatsApp/in-app browsers—then tap menu ⋮ or Share ⬆️.',
+          pwaGuideStep2: 'Select "Add to Home Screen", and when prompted choose "Install" (not "Create shortcut").',
+          pwaGuideTip: 'If Android install hangs or drops a Chrome-badged icon: check Google Play Store for stuck pending updates, allow background activity for Play Store & Chrome, then retry.',
           pwaGuideOkBtn: 'Got it',
           pwaInstalledToast: 'App installed to Home Screen 🎉',
           shareLinkSuccessMsg: 'App link shared successfully.',
@@ -6561,6 +6568,7 @@
         pwaGuideIntro: document.getElementById('pwaGuideIntro'),
         pwaGuideStep1: document.getElementById('pwaGuideStep1'),
         pwaGuideStep2: document.getElementById('pwaGuideStep2'),
+        pwaGuideTip: document.getElementById('pwaGuideTip'),
         pwaGuideOkBtn: document.getElementById('pwaGuideOkBtn'),
 
         calendarPromptBackdrop: document.getElementById('calendarPromptBackdrop'),
@@ -7812,6 +7820,7 @@
         els.pwaGuideIntro.textContent = t('pwaGuideIntro');
         els.pwaGuideStep1.textContent = t('pwaGuideStep1');
         els.pwaGuideStep2.textContent = t('pwaGuideStep2');
+        if (els.pwaGuideTip) els.pwaGuideTip.textContent = t('pwaGuideTip');
         els.pwaGuideOkBtn.textContent = t('pwaGuideOkBtn');
         syncOverlayInlineState(els.pwaGuideBackdrop, true);
         pushLayerHistory('pwaGuide');
@@ -8770,7 +8779,7 @@
           state.slots[2] || null
         ];
         const payload = {
-          version: '2.4.5',
+          version: '2.4.6',
           scope: 'tasks-only',
           exportedAt: new Date().toISOString(),
           slotCount: state.slotCount,
